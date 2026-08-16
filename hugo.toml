@@ -1,0 +1,70 @@
+baseURL = "https://rexbjchen.github.io/"
+languageCode = "zh-tw"
+title = "RC的筆記"
+theme = "PaperMod"
+
+# 分頁：每頁顯示幾篇
+paginate = 10
+
+# 讓 Hugo 產生正確的分類/標籤彙整頁
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+# 允許 HTML（PaperMod 部分功能需要）
+[markup.goldmark.renderer]
+  unsafe = true
+
+# 搜尋功能需要首頁額外輸出 JSON 索引
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[params]
+  # 網站副標與描述
+  description = "記錄學習、思考與作品的個人網誌"
+  # 預設深色/淺色：auto 跟隨使用者系統
+  defaultTheme = "auto"
+  # 顯示閱讀時間、字數
+  ShowReadingTime = true
+  ShowWordCount = true
+  # 文章底部顯示上一篇/下一篇
+  ShowPostNavLinks = true
+  # 程式碼區塊「一鍵複製」按鈕
+  ShowCodeCopyButtons = true
+  # 麵包屑導覽
+  ShowBreadCrumbs = true
+  # 回到頂端按鈕
+  ShowToc = true
+  TocOpen = false
+
+  # 首頁模式：顯示個人簡介
+  [params.homeInfoParams]
+    Title = "嗨，我是RC 👋"
+    Content = "這裡記錄我的學習筆記、思考與作品。歡迎隨意逛逛。"
+
+  # 首頁社群連結（先放範例，可自行增刪）
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/RexBJChen"
+
+# 上方導覽選單
+[[menu.main]]
+  identifier = "posts"
+  name = "文章"
+  url = "/posts/"
+  weight = 10
+[[menu.main]]
+  identifier = "tags"
+  name = "標籤"
+  url = "/tags/"
+  weight = 20
+[[menu.main]]
+  identifier = "archives"
+  name = "彙整"
+  url = "/archives/"
+  weight = 30
+[[menu.main]]
+  identifier = "search"
+  name = "搜尋"
+  url = "/search/"
+  weight = 40

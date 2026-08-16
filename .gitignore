@@ -1,0 +1,8 @@
+# Hugo 編譯產物與快取，不進版本控制
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 系統雜項
+.DS_Store
+Thumbs.db
