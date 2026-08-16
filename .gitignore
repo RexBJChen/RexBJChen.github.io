@@ -3,6 +3,19 @@ public/
 resources/_gen/
 .hugo_build.lock
 
+# 機密：絕不進版本控制（放密碼 / API key / token 的檔）
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+credentials.json
+secrets.*
+
 # 系統雜項
 .DS_Store
 Thumbs.db
