@@ -37,10 +37,22 @@ paginate = 10
   ShowToc = true
   TocOpen = false
 
-  # 首頁模式：顯示個人簡介
-  [params.homeInfoParams]
-    Title = "嗨，我是RC 👋"
-    Content = "這裡記錄我的學習筆記、思考與作品。歡迎隨意逛逛。"
+  # 首頁模式：個人檔案（大頭貼 + 簡介 + 按鈕）
+  [params.profileMode]
+    enabled = true
+    title = "嗨，我是RC 👋"
+    subtitle = "這裡記錄我的學習筆記、思考與作品。歡迎隨意逛逛。"
+    imageUrl = "/images/profile.jpg"   # 大頭貼：圖放 static/images/，換成自己的照片時改這行
+    imageTitle = "大頭貼"
+    imageWidth = 140
+    imageHeight = 140
+    # 首頁按鈕（可增刪）
+    [[params.profileMode.buttons]]
+      name = "文章"
+      url = "/posts/"
+    [[params.profileMode.buttons]]
+      name = "標籤"
+      url = "/tags/"
 
   # 首頁社群連結（先放範例，可自行增刪）
   [[params.socialIcons]]
