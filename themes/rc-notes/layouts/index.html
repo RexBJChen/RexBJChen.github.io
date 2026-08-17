@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $paginator := .Paginate $posts -}}
+<main class="wrap">
+
+  {{- with site.Params.heroImage }}
+    <img class="hero-banner" src="{{ . | relURL }}" alt="{{ site.Params.heroAlt }}" width="760" height="320">
+  {{- else }}
+    {{- if not site.Params.hideHeroPlaceholder }}
+      <div class="hero-banner hero-placeholder">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <path d="M21 15l-5-5L5 21"></path>
+        </svg>
+        <div class="hero-placeholder-text">
+          主視覺區<br>
+          <span>把圖放到 <code>static/images/</code>，再到 <code>hugo.toml</code> 填 <code>heroImage</code></span>
+        </div>
+      </div>
+    {{- end }}
+  {{- end }}
+
+  {{- with site.Params.homeKicker }}
+    <div><span class="script" style="font-size:20px;">{{ . }}</span></div>
+  {{- end }}
+
+  <h1 class="home-title">{{ site.Params.homeTitle | default site.Title | safeHTML }}</h1>
+
+  {{- with site.Params.homeIntro }}
+    <p class="home-intro">{{ . | safeHTML }}</p>
+  {{- end }}
+
+  <hr class="rule-dashed">
+
+  <div class="section-head">
+    <h2>最新文章</h2>
+    <span class="script">recent</span>
+  </div>
+
+  <div class="post-list">
+    {{- range $paginator.Pages }}
+      {{ partial "post_card.html" . }}
+    {{- else }}
+      <p class="page-desc">還沒有文章。在 <code>content/posts/</code> 放一個 <code>.md</code> 就會出現在這裡。</p>
+    {{- end }}
+  </div>
+
+  {{ partial "pagination.html" . }}
+
+</main>
+{{ end }}

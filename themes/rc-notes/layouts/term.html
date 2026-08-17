@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{- $paginator := .Paginate .RegularPages -}}
+<main class="wrap">
+  <span class="script page-kicker">{{ if eq .Data.Singular "tag" }}tagged{{ else }}category{{ end }}</span>
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="page-desc">共 {{ len .RegularPages }} 篇。</p>
+
+  <hr class="rule-dashed">
+
+  <div class="post-list">
+    {{- range $paginator.Pages }}
+      {{ partial "post_card.html" . }}
+    {{- end }}
+  </div>
+
+  {{ partial "pagination.html" . }}
+</main>
+{{ end }}

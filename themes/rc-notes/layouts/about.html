@@ -1,0 +1,36 @@
+{{ define "main" }}
+<main class="wrap wrap-about">
+
+  {{- if .Params.avatar }}
+    <img class="avatar" src="{{ .Params.avatar | relURL }}" alt="大頭貼" width="120" height="120">
+  {{- end }}
+
+  {{- with .Params.kicker }}
+    <div style="margin-bottom:6px;"><span class="script" style="font-size:20px;">{{ . }}</span></div>
+  {{- end }}
+
+  <h1 class="about-title">{{ .Title }}</h1>
+
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  {{- with .Params.checklist }}
+    <h2 style="font-family:var(--serif);font-size:18px;font-weight:600;margin:28px 0 14px;">
+      {{ $.Params.checklistTitle | default "最近在忙" }}
+    </h2>
+    <ul class="checklist">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  {{- end }}
+
+  {{- with .Params.links }}
+    <div class="link-buttons">
+      {{- range . }}
+        <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>
+      {{- end }}
+    </div>
+  {{- end }}
+
+</main>
+{{ end }}

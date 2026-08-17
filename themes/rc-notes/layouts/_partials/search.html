@@ -1,0 +1,92 @@
+<script>
+(function () {
+  var toggle  = document.getElementById("search-toggle");
+  var bar     = document.getElementById("search-bar");
+  var input   = document.getElementById("search-input");
+  var results = document.getElementById("search-results");
+  if (!toggle || !bar || !input || !results) return;
+
+  var index = null;
+  var loading = false;
+  var INDEX_URL = {{ "index.json" | relURL | jsonify }};
+
+  function loadIndex() {
+    if (index || loading) return;
+    loading = true;
+    fetch(INDEX_URL)
+      .then(function (r) { return r.json(); })
+      .then(function (data) { index = data; loading = false; render(input.value); })
+      .catch(function () { loading = false; });
+  }
+
+  toggle.addEventListener("click", function () {
+    var open = bar.hasAttribute("hidden");
+    if (open) {
+      bar.removeAttribute("hidden");
+      toggle.setAttribute("aria-expanded", "true");
+      input.focus();
+      loadIndex();
+    } else {
+      bar.setAttribute("hidden", "");
+      toggle.setAttribute("aria-expanded", "false");
+      results.innerHTML = "";
+      input.value = "";
+    }
+  });
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { toggle.click(); }
+  });
+
+  function score(item, q) {
+    var t = item.title.toLowerCase();
+    var s = (item.summary || "").toLowerCase();
+    var c = (item.content || "").toLowerCase();
+    var tg = (item.tags || []).join(" ").toLowerCase();
+    if (t.indexOf(q) === 0) return 100;
+    if (t.indexOf(q) > -1) return 80;
+    if (tg.indexOf(q) > -1) return 60;
+    if (s.indexOf(q) > -1) return 40;
+    if (c.indexOf(q) > -1) return 20;
+    return 0;
+  }
+
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    });
+  }
+
+  function render(raw) {
+    var q = (raw || "").trim().toLowerCase();
+    if (!q) { results.innerHTML = ""; return; }
+    if (!index) { results.innerHTML = '<div class="search-empty">載入中…</div>'; return; }
+
+    var hits = [];
+    for (var i = 0; i < index.length; i++) {
+      var sc = score(index[i], q);
+      if (sc > 0) hits.push({ item: index[i], score: sc });
+    }
+    hits.sort(function (a, b) { return b.score - a.score; });
+    hits = hits.slice(0, 8);
+
+    if (!hits.length) {
+      results.innerHTML = '<div class="search-empty">找不到符合「' + esc(raw) + '」的文章</div>';
+      return;
+    }
+
+    results.innerHTML = hits.map(function (h) {
+      var it = h.item;
+      var meta = [it.date, it.category].filter(Boolean).join(" · ");
+      return '<a href="' + esc(it.permalink) + '">' + esc(it.title) +
+             '<span class="sr-meta">' + esc(meta) + '</span></a>';
+    }).join("");
+  }
+
+  var timer;
+  input.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { render(input.value); }, 120);
+  });
+})();
+</script>

@@ -1,0 +1,63 @@
+{{ define "main" }}
+<main class="wrap wrap-narrow">
+
+  <a href="{{ "notes/" | relURL }}" class="back-link">← 回閱讀筆記</a>
+
+  <header class="post-header">
+    <div style="display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px;">
+      {{- with .Params.cover }}
+        <img src="{{ . | relURL }}" alt="" style="width:110px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;flex:none;">
+      {{- end }}
+      <div style="flex:1;min-width:200px;">
+        {{- with .Params.shelf }}
+          <span class="tag-pill">{{ . }}</span>
+        {{- end }}
+        <h1 style="margin-top:12px;">{{ .Params.bookTitle | default .Title }}</h1>
+        <div class="post-byline" style="margin-bottom:10px;">
+          {{- with .Params.author }}<span>{{ . }}</span><span>·</span>{{ end }}
+          <span>{{ .Date.Format "2006-01-02" }}</span>
+          <span>·</span>
+          <span>{{ .ReadingTime }} 分鐘閱讀</span>
+        </div>
+        {{- with .Params.rating }}
+          <div class="book-stars" style="font-size:17px;">{{ partial "stars.html" . }}</div>
+        {{- end }}
+      </div>
+    </div>
+  </header>
+
+  {{- if and (.Params.toc | default false) (gt (len .TableOfContents) 100) }}
+    <div class="toc">
+      <div class="toc-label">目錄</div>
+      {{ .TableOfContents }}
+    </div>
+  {{- end }}
+
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  <svg class="squiggle" viewBox="0 0 700 14" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M2 7 Q 90 1, 175 7 T 350 7 T 525 7 T 698 7"
+          stroke="var(--border)" stroke-width="2" fill="none" stroke-linecap="round"></path>
+  </svg>
+
+  {{- with .Params.tags }}
+    <div class="term-list" style="margin-bottom:32px;">
+      {{- range . }}
+        <a href="{{ (printf "tags/%s/" (. | urlize)) | relURL }}">#{{ . }}</a>
+      {{- end }}
+    </div>
+  {{- end }}
+
+  <nav class="post-nav">
+    {{- with .PrevInSection }}
+      <a href="{{ .RelPermalink }}">← 上一本<strong>{{ .Params.bookTitle | default .Title }}</strong></a>
+    {{- end }}
+    {{- with .NextInSection }}
+      <a href="{{ .RelPermalink }}" class="next">下一本 →<strong>{{ .Params.bookTitle | default .Title }}</strong></a>
+    {{- end }}
+  </nav>
+
+</main>
+{{ end }}

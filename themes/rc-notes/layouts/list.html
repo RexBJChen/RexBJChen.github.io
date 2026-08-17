@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- $paginator := .Paginate .RegularPages -}}
+<main class="wrap">
+
+  {{- with .Params.kicker }}
+    <span class="script page-kicker">{{ . }}</span>
+  {{- end }}
+
+  <h1 class="page-title">{{ .Title }}</h1>
+
+  {{- with .Content }}
+    <div class="page-desc">{{ . }}</div>
+  {{- else }}{{ with .Description }}
+    <p class="page-desc">{{ . }}</p>
+  {{- end }}{{ end }}
+
+  <hr class="rule-dashed">
+
+  <div class="post-list">
+    {{- range $paginator.Pages }}
+      {{ partial "post_card.html" . }}
+    {{- else }}
+      <p class="page-desc">這個分類還沒有文章。</p>
+    {{- end }}
+  </div>
+
+  {{ partial "pagination.html" . }}
+
+</main>
+{{ end }}

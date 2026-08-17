@@ -1,0 +1,19 @@
+{{- $p := . -}}
+<a href="{{ $p.RelPermalink }}" class="post-item">
+  {{- with $p.Params.thumb }}
+    <img class="post-thumb" src="{{ . | relURL }}" alt="" loading="lazy" width="88" height="88">
+  {{- end }}
+  <div class="post-body">
+    <div class="post-meta-row">
+      {{- with (index ($p.Params.categories | default slice) 0) }}
+        <span class="tag-pill">{{ . }}</span>
+      {{- end }}
+      <span class="post-date">{{ $p.Date.Format "2006-01-02" }}</span>
+    </div>
+    <h3>{{ $p.Title }}</h3>
+    {{- with $p.Summary }}
+      <p class="post-excerpt">{{ . | plainify | truncate 120 }}</p>
+    {{- end }}
+    <div class="post-readtime">{{ $p.ReadingTime }} 分鐘閱讀</div>
+  </div>
+</a>

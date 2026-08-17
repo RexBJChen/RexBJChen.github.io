@@ -16,6 +16,9 @@ id_ed25519
 credentials.json
 secrets.*
 
+# 設計原始檔（14 MB 打包檔，已轉譯成 themes/rc-notes，不需進版控）
+範本/
+
 # 系統雜項
 .DS_Store
 Thumbs.db

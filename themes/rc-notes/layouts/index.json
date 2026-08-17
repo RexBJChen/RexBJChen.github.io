@@ -1,0 +1,14 @@
+{{- $pages := where site.RegularPages "Params.searchable" "!=" false -}}
+{{- $items := slice -}}
+{{- range $pages -}}
+  {{- $items = $items | append (dict
+      "title"     .Title
+      "permalink" .RelPermalink
+      "summary"   (.Summary | plainify | truncate 200)
+      "content"   (.Plain | truncate 2000)
+      "date"      (.Date.Format "2006-01-02")
+      "category"  (index (.Params.categories | default slice) 0 | default .Params.shelf | default "")
+      "tags"      (.Params.tags | default slice)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

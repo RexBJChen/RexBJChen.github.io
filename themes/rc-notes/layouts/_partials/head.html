@@ -1,0 +1,60 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+{{- $title := "" -}}
+{{- if .IsHome -}}
+  {{- $title = site.Title -}}
+{{- else -}}
+  {{- $title = printf "%s · %s" .Title site.Title -}}
+{{- end -}}
+<title>{{ $title }}</title>
+
+{{- $desc := .Description | default .Summary | default site.Params.description -}}
+<meta name="description" content="{{ $desc | plainify | truncate 160 }}">
+
+{{- /* 防止深色模式閃爍：在畫面繪製前就決定主題 */ -}}
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") {
+      document.documentElement.setAttribute("data-theme", t);
+    }
+  } catch (e) {}
+})();
+</script>
+
+{{- /* 樣式：字體子集 + 主題樣式合併成單一檔案 */ -}}
+{{- $fonts := resources.Get "css/fonts.css" -}}
+{{- $main  := resources.Get "css/main.css" -}}
+{{- $css   := slice $fonts $main | resources.Concat "css/bundle.css" -}}
+{{- if hugo.IsProduction -}}
+  {{- $css = $css | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- else -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- end -}}
+
+{{- /* Open Graph */ -}}
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc | plainify | truncate 160 }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with .Params.cover }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- else }}
+  {{- with site.Params.defaultCover }}
+<meta property="og:image" content="{{ . | absURL }}">
+  {{- end }}
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- end }}
+
+{{- with .Site.Params.favicon }}
+<link rel="icon" href="{{ . | relURL }}">
+{{- end }}
+
+<link rel="canonical" href="{{ .Permalink }}">

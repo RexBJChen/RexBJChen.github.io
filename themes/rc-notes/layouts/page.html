@@ -1,0 +1,57 @@
+{{ define "main" }}
+<main class="wrap wrap-narrow">
+
+  <a href="{{ "posts/" | relURL }}" class="back-link">← 回文章列表</a>
+
+  <header class="post-header">
+    {{- with (index (.Params.categories | default slice) 0) }}
+      <span class="tag-pill">{{ . }}</span>
+    {{- end }}
+    <h1>{{ .Title }}</h1>
+    <div class="post-byline">
+      {{- with .Params.author | default site.Params.author }}<span>{{ . }}</span><span>·</span>{{ end }}
+      <span>{{ .Date.Format "2006-01-02" }}</span>
+      <span>·</span>
+      <span>{{ .ReadingTime }} 分鐘閱讀</span>
+    </div>
+  </header>
+
+  {{- if and (.Params.toc | default site.Params.showToc) (gt (len .TableOfContents) 100) }}
+    <div class="toc">
+      <div class="toc-label">目錄</div>
+      {{ .TableOfContents }}
+    </div>
+  {{- end }}
+
+  {{- with .Params.cover }}
+    <img src="{{ . | relURL }}" alt="" class="hero-banner" style="height:auto;margin-bottom:28px;">
+  {{- end }}
+
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  <svg class="squiggle" viewBox="0 0 700 14" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M2 7 Q 90 1, 175 7 T 350 7 T 525 7 T 698 7"
+          stroke="var(--border)" stroke-width="2" fill="none" stroke-linecap="round"></path>
+  </svg>
+
+  {{- with .Params.tags }}
+    <div class="term-list" style="margin-bottom:32px;">
+      {{- range . }}
+        <a href="{{ (printf "tags/%s/" (. | urlize)) | relURL }}">#{{ . }}</a>
+      {{- end }}
+    </div>
+  {{- end }}
+
+  <nav class="post-nav">
+    {{- with .PrevInSection }}
+      <a href="{{ .RelPermalink }}">← 上一篇<strong>{{ .Title }}</strong></a>
+    {{- end }}
+    {{- with .NextInSection }}
+      <a href="{{ .RelPermalink }}" class="next">下一篇 →<strong>{{ .Title }}</strong></a>
+    {{- end }}
+  </nav>
+
+</main>
+{{ end }}

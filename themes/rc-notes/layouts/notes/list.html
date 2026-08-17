@@ -1,0 +1,56 @@
+{{ define "main" }}
+<main class="wrap">
+
+  {{- with .Params.kicker | default "My Bookshelf" }}
+    <span class="script page-kicker">{{ . }}</span>
+  {{- end }}
+
+  <h1 class="page-title">{{ .Title }}</h1>
+
+  {{- with .Content }}
+    <div class="page-desc">{{ . }}</div>
+  {{- else }}{{ with .Description }}
+    <p class="page-desc">{{ . }}</p>
+  {{- end }}{{ end }}
+
+  {{- $books := .RegularPages -}}
+  {{- $grouped := dict -}}
+  {{- $order := slice -}}
+  {{- range $books -}}
+    {{- $shelf := .Params.shelf | default "其他" -}}
+    {{- if not (in $order $shelf) -}}
+      {{- $order = $order | append $shelf -}}
+    {{- end -}}
+    {{- $cur := index $grouped $shelf | default slice -}}
+    {{- $grouped = merge $grouped (dict $shelf ($cur | append .)) -}}
+  {{- end -}}
+
+  {{- range $order }}
+    {{- $shelfName := . }}
+    <section class="shelf">
+      <h2>{{ $shelfName }}</h2>
+      <div class="shelf-grid">
+        {{- range (index $grouped $shelfName) }}
+          <a href="{{ .RelPermalink }}" class="book">
+            {{- with .Params.cover }}
+              <img class="book-cover" src="{{ . | relURL }}" alt="{{ $.Title }} 書封" loading="lazy">
+            {{- else }}
+              <div class="book-cover-blank">{{ .Params.bookTitle | default .Title }}</div>
+            {{- end }}
+            <div class="book-title">{{ .Params.bookTitle | default .Title }}</div>
+            {{- with .Params.author }}
+              <div class="book-author">{{ . }}</div>
+            {{- end }}
+            {{- with .Params.rating }}
+              <div class="book-stars">{{ partial "stars.html" . }}</div>
+            {{- end }}
+          </a>
+        {{- end }}
+      </div>
+    </section>
+  {{- else }}
+    <p class="page-desc">還沒有讀書筆記。在 <code>content/notes/</code> 放一個 <code>.md</code> 就會出現在書架上。</p>
+  {{- end }}
+
+</main>
+{{ end }}

@@ -1,0 +1,6 @@
+{{- $r := . | int -}}
+{{- if lt $r 0 }}{{ $r = 0 }}{{ end -}}
+{{- if gt $r 5 }}{{ $r = 5 }}{{ end -}}
+{{- range seq 5 -}}
+  {{- if le . $r }}★{{ else }}☆{{ end -}}
+{{- end -}}

@@ -1,0 +1,20 @@
+{{- $p := .Paginator -}}
+{{- if gt $p.TotalPages 1 }}
+<nav class="pagination" aria-label="分頁">
+  {{- with $p.Prev }}
+    <a href="{{ .URL }}">← 上一頁</a>
+  {{- end }}
+
+  {{- range $p.Pagers }}
+    {{- if eq . $p }}
+      <span class="current" aria-current="page">{{ .PageNumber }}</span>
+    {{- else }}
+      <a href="{{ .URL }}">{{ .PageNumber }}</a>
+    {{- end }}
+  {{- end }}
+
+  {{- with $p.Next }}
+    <a href="{{ .URL }}">下一頁 →</a>
+  {{- end }}
+</nav>
+{{- end }}

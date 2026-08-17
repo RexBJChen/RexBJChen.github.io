@@ -1,0 +1,7 @@
+name = "RC Notes"
+license = "MIT"
+description = "暖白紙感的個人學習筆記主題，由設計稿轉譯"
+min_version = "0.146.0"
+
+[author]
+  name = "BJC"
